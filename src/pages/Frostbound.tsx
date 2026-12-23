@@ -8,6 +8,7 @@ export const FrostboundPage = () => {
         alignItems: 'center',
         margin: '-1rem 0',
         padding: '1rem',
+        touchAction: 'none',
       }}
     >
       <iframe
@@ -19,6 +20,7 @@ export const FrostboundPage = () => {
           maxHeight: '90dvh',
           aspectRatio: '16 / 9',
           border: '2px solid lightgrey',
+          touchAction: 'none',
         }}
         allow="fullscreen; autoplay; gamepad"
         allowFullScreen
