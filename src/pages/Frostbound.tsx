@@ -20,7 +20,6 @@ export const FrostboundPage = () => {
           maxHeight: '90dvh',
           aspectRatio: '16 / 9',
           border: '2px solid lightgrey',
-          touchAction: 'none',
         }}
         allow="fullscreen; autoplay; gamepad"
         allowFullScreen
