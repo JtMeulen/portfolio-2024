@@ -14,8 +14,9 @@ export const FrostboundPage = () => {
         src="/game/index.html"
         title="Frostbound"
         style={{
-          height: '80dvh',
+          height: 'auto',
           maxWidth: '100%',
+          maxHeight: '90dvh',
           aspectRatio: '16 / 9',
           border: '2px solid lightgrey',
         }}
