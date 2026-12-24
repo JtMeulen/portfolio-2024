@@ -12,6 +12,7 @@ export const FrostboundPage = () => {
       style={{
         height: '100dvh',
         display: 'flex',
+        flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
         margin: '-1rem 0',
