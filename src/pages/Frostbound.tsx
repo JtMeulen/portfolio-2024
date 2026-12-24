@@ -1,4 +1,12 @@
+import { useRef } from 'react';
+
 export const FrostboundPage = () => {
+  const iframe = useRef<HTMLIFrameElement | null>(null);
+
+  function handleClick() {
+    iframe?.current?.requestFullscreen();
+  }
+
   return (
     <main
       style={{
@@ -11,7 +19,9 @@ export const FrostboundPage = () => {
         touchAction: 'none',
       }}
     >
+      <button onClick={handleClick}>Fullscreen</button>
       <iframe
+        ref={iframe}
         src="/game/index.html"
         title="Frostbound"
         style={{

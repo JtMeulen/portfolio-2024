@@ -27,12 +27,11 @@
     ]
   },
   {
-    "name": "JRC Component Library",
-    "url": "https://github.com/JtMeulen/jrc",
-    "description": "My own component library built for fun and for testing purposes.",
+    "name": "Frostbound",
+    "url": "/games/frostbound",
+    "description": "A small demo game built in Godot for fun.",
     "notes": [
-      "Using React and Storybook to create components and custom styling, available through NPM",
-      "Theming is available through CSS variables."
+      "Trying out a small project during the sleeping hours of my newborn, just to play around"
     ]
   }
 ]
