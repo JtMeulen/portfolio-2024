@@ -10,7 +10,12 @@ export const FrostboundPage = () => {
 
     try {
       await iframe.current.requestFullscreen();
-      await screen.orientation.lock('landscape');
+      const screenOrientation = screen.orientation as ScreenOrientation & {
+        lock: (orientation: string) => Promise<void>;
+        unlock: () => void;
+      };
+
+      await screenOrientation.lock('landscape');
     } catch (error) {
       console.warn('Could not lock screen orientation:', error);
     }
@@ -20,7 +25,7 @@ export const FrostboundPage = () => {
     const handleFullscreenChange = () => {
       if (!document.fullscreenElement) {
         try {
-          screen.orientation.unlock();
+          screen.orientation?.unlock();
         } catch (error) {
           console.warn('Could not unlock screen orientation:', error);
         }
