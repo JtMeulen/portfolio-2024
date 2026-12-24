@@ -5,25 +5,50 @@ export const FrostboundPage = () => {
   const iframe = useRef<HTMLIFrameElement | null>(null);
   const orientation = useOrientation();
 
-  function handleClick() {
-    iframe?.current?.requestFullscreen();
+  async function handleClick() {
+    if (!iframe.current) return;
+
+    try {
+      await iframe.current.requestFullscreen();
+      await screen.orientation.lock('landscape');
+    } catch (error) {
+      console.warn('Could not lock screen orientation:', error);
+    }
   }
 
   useEffect(() => {
+    const handleFullscreenChange = () => {
+      if (!document.fullscreenElement) {
+        try {
+          screen.orientation.unlock();
+        } catch (error) {
+          console.warn('Could not unlock screen orientation:', error);
+        }
+      }
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!iframe.current) return;
+
     const angle = orientation.angle;
     const isPortrait = orientation.type.includes('portrait');
 
-    if (!isPortrait && iframe.current) {
+    if (!isPortrait) {
       iframe.current.style.transform = 'rotate(0deg)';
       return;
     }
 
-    // Flip counter to how the phone is held so the element stays landscape-aligned
+    // Fallback for devices that don't support orientation locking.
     const counterRotation = angle === 270 || angle === -90 ? 90 : -90;
 
-    if (iframe.current) {
-      iframe.current.style.transform = `rotate(${counterRotation}deg)`;
-    }
+    iframe.current.style.transform = `rotate(${counterRotation}deg)`;
   }, [orientation]);
 
   return (
@@ -49,6 +74,7 @@ export const FrostboundPage = () => {
       >
         Fullscreen
       </button>
+
       <iframe
         ref={iframe}
         src="/game/index.html"
